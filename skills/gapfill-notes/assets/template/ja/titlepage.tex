@@ -1,0 +1,72 @@
+% ============================================================
+%  titlepage.tex  --  表紙と「このノートについて」
+% ============================================================
+\begin{titlepage}
+\centering
+\vspace*{35mm}
+{\huge\bfseries\gtfamily \NoteTitle\par}
+\vspace{10mm}
+{\large 対応原書：\BookAuthor,\\[1mm] \textit{\BookTitle}\\[1mm] \BookEdition\par}
+\vfill
+{\large 式変形の詳細・計算の補足・問題の詳解\par}
+\vspace{8mm}
+{\large Ver.~\NoteVersion\quad（\NoteDate）\par}
+\vspace{12mm}
+\end{titlepage}
+
+\chapter*{このノートについて}
+\addcontentsline{toc}{chapter}{このノートについて}
+
+\section*{目的と構成}
+このノートは，\BookAuthor『\BookTitle』を読み進める際に，本文で省略されている式変形・計算を一行ずつ補うための学習用ノートである．
+原書の文章を訳したものではない．原書を手元に置き，並べて読むことを想定している．
+
+各節は次の要素からなる．
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{この節の要点}：著者がその節で何を言おうとしているのか，理論の流れを，ノート作成者の言葉でまとめたもの．
+        原書の番号付きの式は，すべて流れの中の該当箇所に原書と同じ番号で示してある．
+  \item \textbf{式変形の補完}：原書で結果だけが示されている式について，途中の計算を可能な限り細かく書き下したもの．
+        各行の右側に，その行で行った操作を $\blacktriangleleft$ に続けて記す（式と式の間の説明は $\blacktriangleright$ に続けて記す）．
+  \item \textbf{補足}：証明や具体例，別の方法による確認など，式変形を理解するための説明．見出し付きの段落として本文中に置く．
+        短い注意，原書の脚注の紹介，原書の誤植の指摘は，ページ下部の脚注に置く．
+  \item \textbf{問題と解答}：各節末の問題を，ノート作成者の言葉で「〜を求めよ」「〜を示せ」の形に書いたもの（原書の問題文の訳ではない）と，その詳しい解答．
+        問題の枠の中だけを読めば解けるように，設定と記号は問題文の中に書いてある．解答は途中の計算を省かずに書いてある．
+\end{itemize}
+白黒印刷でも区別できるよう，囲みは色ではなく枠の形で区別している：\textbf{この節の要点}は二重線の枠，\textbf{問題}は角の丸い実線の枠．
+図は，原書に対応する図があるものは原書の図を切り抜いて載せ（図番号はこのノートの通し番号），原書にない図は式から計算して描いた．
+
+\section*{問題の難易度}
+枠の右上の星は，その問題を自力で解くときの難しさの目安である（ノート作成者がつけたもので，原書にはない）．
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{}}
+\hline
+\GFstars{1} & 公式や定義を当てはめるだけで，数行で終わる\\
+\GFstars{2} & 方針はすぐに立ち，積分・微分・連立などの計算が1〜2段階ある\\
+\GFstars{3} & 自分で方針を立て，何段階かの計算を組み立てる（標準）\\
+\GFstars{4} & 長い計算か，うまい着想・近似・特殊関数が要る\\
+\GFstars{5} & 着想と長い計算の両方が要り，独力では難しい\\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{式番号の約束}
+\begin{itemize}[leftmargin=2em]
+  \item 原書の式番号は，そのまま $(1.3)$ のように付けてある．原書の該当式と照合できる．
+  \item ノート内だけで使う補助的な式には [1]，[2]，… を付ける（節ごとに番号を振り直す）．
+  \item PDF では，本文中の式番号の参照（$(1.3)$ や [1] など）をクリックすると，その式へ移動する．
+  \item 各節の見出しの下に，原書の該当ページを［原書 p.○○］の形で示す．
+\end{itemize}
+
+\section*{記号表}
+\addcontentsline{toc}{section}{記号表}
+記号は原書にそろえてある．ただし，いまではあまり使われない書き方は見慣れた書き方に直した（直したものは初出の脚注とこの表に原書の形を添える）．
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.30\linewidth}p{0.34\linewidth}@{}}
+\hline
+このノート & 原書 & 意味\\ \hline
+$\nabla f$，$\nabla\cdot\mathbf A$，$\nabla\times\mathbf A$ & （原書の形） & 勾配・発散・回転\\
+\hline
+\end{tabular}
+\end{center}

@@ -1,0 +1,20 @@
+% ============================================================
+%  language.tex  --  日本語のノート（LuaLaTeX + luatexja，フォントは原ノ味）
+%  preamble.tex の最初で読み込まれる．文書クラス・フォントと，見出しの言葉をここで決める．
+% ============================================================
+\documentclass[a4paper,11pt,openany]{ltjsbook}
+\usepackage[haranoaji,deluxe]{luatexja-preset}
+
+\newcommand{\GFsummaryname}{この節の要点}
+\newcommand{\GFproblemname}{問題}
+\newcommand{\GFsolutionname}{【解答】}
+\newcommand{\GFsupplementname}{補足}
+\newcommand{\GFdifficultyname}{難易度}
+\newcommand{\GFfigurename}{図}
+\newcommand{\GFbookpages}[1]{［原書 #1］}       % 節の見出しの下（原書のページ．PDF のページではない）
+\newcommand{\GFchapterlabel}[1]{第#1章}          % 目次の章番号
+\newcommand{\GFsectionlabel}[1]{§#1}             % 節番号の見せ方（原書が「1.2」なら {#1} にする）
+\newcommand{\GFheadfont}{\bfseries\gtfamily}
+\newcommand{\GFheadpunct}{．}
+\newcommand{\GFstarfull}{★}
+\newcommand{\GFstarempty}{☆}

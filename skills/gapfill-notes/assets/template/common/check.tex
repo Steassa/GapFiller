@@ -1,0 +1,10 @@
+% ============================================================
+%  check.tex  --  compiles a single section quickly (used by: python tools/build.py s001)
+%  directly:  lualatex -output-directory=build -jobname=check_s001 "\def\secfile{s001}\input{check}"
+% ============================================================
+\input{preamble}
+\input{bookinfo}
+\input{version}
+\begin{document}
+\input{sections/\secfile}
+\end{document}

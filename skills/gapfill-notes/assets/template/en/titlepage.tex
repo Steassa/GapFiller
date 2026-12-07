@@ -1,0 +1,75 @@
+% ============================================================
+%  titlepage.tex  --  cover and "About this note"
+% ============================================================
+\begin{titlepage}
+\centering
+\vspace*{35mm}
+{\huge\bfseries \NoteTitle\par}
+\vspace{10mm}
+{\large Companion to: \BookAuthor,\\[1mm] \textit{\BookTitle}\\[1mm] \BookEdition\par}
+\vfill
+{\large Derivations in full, supplementary calculations, and complete solutions\par}
+\vspace{8mm}
+{\large Version~\NoteVersion\quad(\NoteDate)\par}
+\vspace{12mm}
+\end{titlepage}
+
+\chapter*{About this note}
+\addcontentsline{toc}{chapter}{About this note}
+
+\section*{Purpose and structure}
+This note is meant to be read side by side with \BookAuthor, \textit{\BookTitle}. It fills in, one step per line,
+the calculations that the book leaves out. It is not a translation or a paraphrase of the book.
+
+Each section consists of the following parts.
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Summary of this section}: what the author wants to establish in the section and how the argument runs,
+        in the note author's own words. Every numbered equation of the book's section appears in it, with the book's number.
+  \item \textbf{Derivations}: the intermediate steps behind each result of the book, written out in as much detail as possible.
+        At the right of each line, after $\blacktriangleleft$, is what was done in that line; explanations between lines start with $\blacktriangleright$.
+  \item \textbf{Supplements}: proofs, worked examples, and alternative derivations, as headed paragraphs in the text.
+        Short remarks, the book's own footnotes, and corrections of misprints in the book are footnotes.
+  \item \textbf{Problems and solutions}: the book's end-of-section problems, restated briefly in the note author's words
+        (not quoted from the book), each followed by a complete solution. Every problem statement contains its whole setup,
+        so the problem boxes alone form a problem book.
+\end{itemize}
+To survive black-and-white printing, the boxes differ in their frames, not in colour: the \textbf{summary} has a double frame,
+a \textbf{problem} a single frame with rounded corners. Figures that exist in the book are reproduced from it
+(numbered consecutively through this note); other figures were computed from the formulas.
+
+\section*{Difficulty of the problems}
+The stars at the top right of each problem box are the note author's estimate of how hard the problem is to solve alone.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{}}
+\hline
+\GFstars{1} & apply a formula or definition; a few lines\\
+\GFstars{2} & the approach is immediate; one or two steps of integration, differentiation, or solving\\
+\GFstars{3} & plan the approach yourself and assemble several steps (standard)\\
+\GFstars{4} & a long calculation, or a good idea, approximation, or special functions\\
+\GFstars{5} & both an idea and a long calculation; hard to do alone\\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{Equation numbers}
+\begin{itemize}[leftmargin=2em]
+  \item Equations keep the book's numbers, such as $(1.3)$, so they can be compared with the book.
+  \item Auxiliary equations used only in this note are numbered [1], [2], \dots, starting again in each section.
+  \item In the PDF, clicking an equation reference such as $(1.3)$ or [1] jumps to the equation.
+  \item Under each section heading, [Book p.\,\dots] gives the pages of the book.
+\end{itemize}
+
+\section*{Notation}
+\addcontentsline{toc}{section}{Notation}
+The notation follows the book, except where the book's notation is no longer common; such changes are noted in a footnote at
+their first use and listed here together with the book's form.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.30\linewidth}p{0.34\linewidth}@{}}
+\hline
+This note & The book & Meaning\\ \hline
+$\nabla f$, $\nabla\cdot\mathbf A$, $\nabla\times\mathbf A$ & (the book's form) & gradient, divergence, curl\\
+\hline
+\end{tabular}
+\end{center}

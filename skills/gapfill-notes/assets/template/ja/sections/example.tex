@@ -1,0 +1,237 @@
+% ============================================================
+%  sections/example.tex  --  書き方の見本（main.tex からは読み込まない）
+%    仮の本の「§E 単振り子の周期」を題材に，1節のすべての要素（見出し，この節の要点，式変形の補完，
+%    補足と具体例，脚注，問題と解答）を見せる．python tools/build.py example で PDF にして見られる．
+%    式番号 (E.1)〜(E.4) は見本のための仮のもの．
+% ============================================================
+\notesection{E}{単振り子の周期（見本の節）}{p.1--3}
+
+\begin{summary}
+\textbf{位置づけ．}この節は書き方の見本である．単振り子の周期を，振幅が小さいという近似を使わずに積分で表し，
+そこから振幅についての最初の補正を取り出す．小さな振動の周期 $2\pi\sqrt{l/g}$ が振幅によらないのは近似の結果であって，
+実際の周期は振幅とともにわずかに長くなることを示すのがねらいである．
+
+\textbf{論理の骨組み．}
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{運動方程式}：長さ $l$ の糸につるした質点の位置を鉛直からの角 $\theta$ で表すと，
+        ラグランジュ関数から運動方程式
+        \begin{gather*}
+          \ddot\theta+\frac gl\sin\theta=0 \eqtags{E.1}
+        \end{gather*}
+        が出る．$\sin\theta$ を $\theta$ で近似しないので，大きな振幅でもこの式はそのまま正しい．
+  \item \textbf{エネルギーの保存}：\eqr{E.1} に $\dot\theta$ を掛けると全微分の形になり，振幅 $\theta_0$（速さが0になる角）を使って
+        \begin{gather*}
+          \dot\theta^2=\frac{2g}{l}\,(\cos\theta-\cos\theta_0) \eqtags{E.2}
+        \end{gather*}
+        となる．速さが角だけで決まるので，時間は角についての積分で求められる．
+  \item \textbf{周期の積分}：$\theta$ が $0$ から $\theta_0$ まで動く時間は，運動の対称性から周期の4分の1である．\eqr{E.2} から $dt$ を $d\theta$ で表して積分すると
+        \begin{gather*}
+          T=4\sqrt{\frac lg}\int_0^{\theta_0}\frac{d\theta}{\sqrt{2(\cos\theta-\cos\theta_0)}} \eqtags{E.3}
+        \end{gather*}
+        となる．$\sin(\theta/2)$ を $\sin(\theta_0/2)$ と新しい角 $\varphi$ の正弦の積で表す変数の変換により，被積分関数の分母の0（端点の特異性）が消え，完全楕円積分になる．
+  \item \textbf{振幅が小さいときの補正}：楕円積分の被積分関数を $\sin^2(\theta_0/2)$ について展開し，最初の補正の項まで残すと
+        \begin{gather*}
+          T\approx2\pi\sqrt{\frac lg}\left(1+\frac{\theta_0^2}{16}\right) \eqtags{E.4}
+        \end{gather*}
+        を得る．補正は振幅の2乗に比例し，周期は振幅とともに長くなる．
+\end{enumerate}
+
+\textbf{問題．}周期を振幅の4次の項まで求める問題が1つある．
+
+\textbf{ここから先．}非線形の振動の周期が振幅に依存することは，振動の理論で非調和な振動を扱うときの出発点になる．
+\end{summary}
+
+\subsection{運動方程式}
+質点の質量を $m$ とし，糸の支点を原点，鉛直下向きからの角を $\theta$ とする．質点の速さは $l\dot\theta$，支点から測った高さは $-l\cos\theta$ なので，ラグランジュ関数は
+\begin{align*}
+  L &= \frac12ml^2\dot\theta^2+mgl\cos\theta && \cmt{運動エネルギー $\frac12m(l\dot\theta)^2$ から位置エネルギー $-mgl\cos\theta$ を引く}
+\end{align*}
+である．ラグランジュ方程式の各項を計算すると
+\begin{align*}
+  \pd{L}{\dot\theta} &= ml^2\dot\theta && \cmt{$L$ を $\dot\theta$ で微分}\\
+  \od{}{t}\pd{L}{\dot\theta} &= ml^2\ddot\theta && \cmt{$l$ は一定}\\
+  \pd{L}{\theta} &= -mgl\sin\theta && \cmt{$\cos\theta$ を $\theta$ で微分}
+\end{align*}
+で，これらを方程式に入れて整理する．
+\begin{align*}
+  ml^2\ddot\theta-(-mgl\sin\theta) &= 0 && \cmt{$\od{}{t}\pd{L}{\dot\theta}-\pd{L}{\theta}=0$ に代入}\\
+  \ddot\theta+\frac gl\sin\theta &= 0 \eqtag{E.1} && \cmt{両辺を $ml^2$ で割る}
+\end{align*}
+
+\subsection{エネルギーの保存}
+\eqr{E.1} の両辺に $\dot\theta$ を掛けると，それぞれの項が時間についての全微分になる．
+\begin{align*}
+  \dot\theta\ddot\theta+\frac gl\,\dot\theta\sin\theta &= 0 && \cmt{\eqr{E.1} に $\dot\theta$ を掛ける}\\
+  \od{}{t}\left(\frac12\dot\theta^2\right)+\od{}{t}\left(-\frac gl\cos\theta\right) &= 0 && \cmt{$\od{}{t}\dot\theta^2=2\dot\theta\ddot\theta$，$\od{}{t}\cos\theta=-\dot\theta\sin\theta$}\\
+  \frac12\dot\theta^2-\frac gl\cos\theta &= \const && \cmt{時間で積分する}
+\end{align*}
+定数は，振れの端 $\theta=\theta_0$ で $\dot\theta=0$ となることから決まる．
+\begin{align*}
+  \frac12\dot\theta^2-\frac gl\cos\theta &= -\frac gl\cos\theta_0 && \cmt{$\theta=\theta_0$，$\dot\theta=0$ を入れて定数を決めた}\\
+  \dot\theta^2 &= \frac{2g}{l}\,(\cos\theta-\cos\theta_0) \eqtag{E.2} && \cmt{$\frac gl\cos\theta$ を右辺に移して2倍する}
+\end{align*}
+右辺は $|\theta|\le\theta_0$ で正または0であり\footnote{原書の誤植を指摘するときの書き方の見本：「原書は根号の中を $\cos\theta_0-\cos\theta$ と書いているが，$|\theta|<\theta_0$ で正になるのは $\cos\theta-\cos\theta_0$ のほうで，\eqr{E.2} からもそうなる．」のように，正しい形とその理由を書く．}，振り子はこの範囲で往復する．
+
+\subsection{周期の積分}
+$\theta$ が $0$ から $\theta_0$ へ増えていく間は $\dot\theta>0$ なので，\eqr{E.2} の正の平方根をとって $dt$ を $d\theta$ で表す．
+\begin{align*}
+  \od{\theta}{t} &= \sqrt{\frac{2g}{l}\,(\cos\theta-\cos\theta_0)} && \cmt{\eqr{E.2} の正の平方根}\\
+  dt &= \frac{d\theta}{\sqrt{\frac{2g}{l}\,(\cos\theta-\cos\theta_0)}} && \cmt{逆数をとって $d\theta$ を掛ける}\\
+  &= \sqrt{\frac lg}\,\frac{d\theta}{\sqrt{2(\cos\theta-\cos\theta_0)}} && \cmt{根号から $\sqrt{g/l}$ をくくり出した}
+\end{align*}
+\eqr{E.1} は $\theta\to-\theta$ と $t\to-t$ のどちらについても形を変えないので，$0\to\theta_0$，$\theta_0\to0$，$0\to-\theta_0$，$-\theta_0\to0$ の4つの区間にかかる時間は等しい．したがって周期は $0\to\theta_0$ の時間の4倍で，
+\begin{align*}
+  T &= 4\sqrt{\frac lg}\int_0^{\theta_0}\frac{d\theta}{\sqrt{2(\cos\theta-\cos\theta_0)}} \eqtag{E.3} && \cmt{上の $dt$ を $\theta=0$ から $\theta_0$ まで積分して4倍}
+\end{align*}
+である．
+
+\subsection{変数の変換と楕円積分}
+被積分関数は上端 $\theta=\theta_0$ で分母が0になる．これを取り除くため，まず根号の中を半角の正弦で書く．$\cos\theta=1-2\sin^2(\theta/2)$ を使い，
+\begin{align*}
+  k &= \sin\frac{\theta_0}{2} \mytag{1}
+\end{align*}
+とおくと
+\begin{align*}
+  \cos\theta-\cos\theta_0 &= \left(1-2\sin^2\frac\theta2\right)-\left(1-2\sin^2\frac{\theta_0}2\right) && \cmt{半角の公式を両方の項に使う}\\
+  &= 2\left(k^2-\sin^2\frac\theta2\right) && \cmt{1 が消え，\myref{1} を使った}\\
+  2(\cos\theta-\cos\theta_0) &= 4\left(k^2-\sin^2\frac\theta2\right) && \cmt{両辺を2倍}
+\end{align*}
+となる．ここで新しい変数 $\varphi$ を
+\begin{align*}
+  \sin\frac\theta2 &= k\sin\varphi \mytag{2}
+\end{align*}
+で入れる．$\theta=0$ で $\varphi=0$，$\theta=\theta_0$ で $\sin\varphi=1$ すなわち $\varphi=\pi/2$ である．\myref{2} の両辺を微分して $d\theta$ を $d\varphi$ で表す．
+\begin{align*}
+  \frac12\cos\frac\theta2\,d\theta &= k\cos\varphi\,d\varphi && \cmt{\myref{2} の両辺の微分}\\
+  \cos\frac\theta2 &= \sqrt{1-k^2\sin^2\varphi} && \cmt{$0\le\theta/2<\pi/2$ なので正の根．\myref{2} を2乗して $1$ から引いた}\\
+  d\theta &= \frac{2k\cos\varphi\,d\varphi}{\sqrt{1-k^2\sin^2\varphi}} && \cmt{上の2式から}
+\end{align*}
+分母のほうは
+\begin{align*}
+  \sqrt{2(\cos\theta-\cos\theta_0)} &= \sqrt{4(k^2-k^2\sin^2\varphi)} && \cmt{\myref{2} を入れた}\\
+  &= 2k\cos\varphi && \cmt{$1-\sin^2\varphi=\cos^2\varphi$，$0\le\varphi\le\pi/2$ で $\cos\varphi\ge0$}
+\end{align*}
+となり，被積分関数の $2k\cos\varphi$ が約分される．
+\begin{align*}
+  \frac{d\theta}{\sqrt{2(\cos\theta-\cos\theta_0)}} &= \frac{2k\cos\varphi\,d\varphi}{\sqrt{1-k^2\sin^2\varphi}}\cdot\frac1{2k\cos\varphi} && \cmt{上の2つの結果を入れた}\\
+  &= \frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}} && \cmt{約分した．端点の0が消えた}
+\end{align*}
+これを \eqr{E.3} に入れると，周期は第1種の完全楕円積分 $K(k)$ で書ける．
+\begin{align*}
+  T &= 4\sqrt{\frac lg}\int_0^{\pi/2}\frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}} = 4\sqrt{\frac lg}\,K(k) \mytag{3}
+\end{align*}
+
+\subsection{振幅が小さいときの展開}
+振幅が小さいとき $k\approx\theta_0/2$ は小さいので，被積分関数を $x=k^2\sin^2\varphi$ について展開する．
+\begin{align*}
+  (1-x)^{-1/2} &= 1+\frac12x+O(x^2) && \cmt{二項展開の最初の2項}\\
+  \frac1{\sqrt{1-k^2\sin^2\varphi}} &= 1+\frac12k^2\sin^2\varphi+O(k^4) && \cmt{$x=k^2\sin^2\varphi$ を入れた}
+\end{align*}
+積分に使う $\sin^2\varphi$ の積分は，倍角の公式で計算する．
+\begin{align*}
+  \int_0^{\pi/2}\sin^2\varphi\,d\varphi &= \int_0^{\pi/2}\frac{1-\cos2\varphi}{2}\,d\varphi && \cmt{$\sin^2\varphi=(1-\cos2\varphi)/2$}\\
+  &= \left[\frac\varphi2-\frac{\sin2\varphi}{4}\right]_0^{\pi/2} && \cmt{原始関数}\\
+  &= \frac\pi4 && \cmt{$\sin\pi=\sin0=0$}
+\end{align*}
+これを使って $K(k)$ を $k^2$ の1次まで求める．
+\begin{align*}
+  K(k) &= \int_0^{\pi/2}\left(1+\frac12k^2\sin^2\varphi\right)d\varphi+O(k^4) && \cmt{展開を項ごとに積分する}\\
+  &= \frac\pi2+\frac12k^2\cdot\frac\pi4+O(k^4) && \cmt{上の積分の値}\\
+  &= \frac\pi2\left(1+\frac{k^2}4\right)+O(k^4) && \cmt{$\pi/2$ をくくり出した}
+\end{align*}
+最後に $k^2$ を $\theta_0$ で表す．$\sin x=x+O(x^3)$ なので
+\begin{align*}
+  k^2 &= \sin^2\frac{\theta_0}2 = \frac{\theta_0^2}4+O(\theta_0^4) && \cmt{\myref{1} を2乗して展開}
+\end{align*}
+であり，\myref{3} に入れると
+\begin{align*}
+  T &= 4\sqrt{\frac lg}\cdot\frac\pi2\left(1+\frac14\cdot\frac{\theta_0^2}4\right) && \cmt{$K(k)$ と $k^2$ の展開を \myref{3} に入れた}\\
+  &= 2\pi\sqrt{\frac lg}\left(1+\frac{\theta_0^2}{16}\right) \eqtag{E.4} && \cmt{$4\cdot\pi/2=2\pi$}
+\end{align*}
+となる（$\theta_0^4$ 以上の項は省いた）．
+
+\begin{supplement}[例：振幅 $10^\circ$ と $30^\circ$ の振り子]
+$l=1\ \mathrm{m}$，$g=9.80\ \mathrm{m/s^2}$ の振り子で補正の大きさを見る．補正のない周期は
+\begin{align*}
+  2\pi\sqrt{\frac lg} &= 2\pi\sqrt{\frac{1}{9.80}}\ \mathrm{s} && \cmt{数値を入れた}\\
+  &= 2\pi\times0.3194\ \mathrm{s} = 2.007\ \mathrm{s} && \cmt{$\sqrt{1/9.80}=0.3194$}
+\end{align*}
+である．振幅 $10^\circ$ では
+\begin{align*}
+  \theta_0 &= 10\times\frac{\pi}{180} = 0.1745 && \cmt{度をラジアンに}\\
+  \frac{\theta_0^2}{16} &= \frac{0.03046}{16} = 0.0019 && \cmt{\eqr{E.4} の補正の項}
+\end{align*}
+で，周期は約 $0.19\%$ 長くなり $2.011\ \mathrm{s}$ になる．振幅 $30^\circ$ では
+\begin{align*}
+  \theta_0 &= 30\times\frac{\pi}{180} = 0.5236 && \cmt{度をラジアンに}\\
+  \frac{\theta_0^2}{16} &= \frac{0.2742}{16} = 0.0171 && \cmt{\eqr{E.4} の補正の項}
+\end{align*}
+で，約 $1.7\%$ 長くなる．振り子時計が振幅を小さく保つのはこのためである．
+\end{supplement}
+
+\begin{problem}{1}[3]
+長さ $l$ の糸の先に質点をつけた単振り子が，一様な重力（重力加速度 $g$）のもとで，鉛直から角 $\theta_0$（$0<\theta_0<\pi$）だけ傾けた位置から静かに放されて振動する．その周期は，$k=\sin(\theta_0/2)$ として
+\begin{align*}
+  T &= 4\sqrt{\frac lg}\int_0^{\pi/2}\frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}}
+\end{align*}
+と書ける．$\theta_0$ が小さいとして $\theta_0^4$ の項まで展開し，
+\begin{align*}
+  T &= 2\pi\sqrt{\frac lg}\left(1+\frac{\theta_0^2}{16}+\frac{11\,\theta_0^4}{3072}+\cdots\right)
+\end{align*}
+となることを示せ．
+\end{problem}
+
+\solution
+\textbf{準備：二項展開．}$(1-x)^{-1/2}$ を $x$ の2次まで展開する．
+\begin{align*}
+  (1-x)^{-1/2} &= 1+\left(-\frac12\right)(-x)+\frac{(-\frac12)(-\frac32)}{2}(-x)^2+O(x^3) && \cmt{$(1+u)^a=1+au+\frac{a(a-1)}2u^2+\cdots$ で $a=-\frac12$，$u=-x$}\\
+  &= 1+\frac12x+\frac38x^2+O(x^3) && \cmt{係数を計算した}
+\end{align*}
+\textbf{準備：積分．}倍角の公式で $\sin^2\varphi$ と $\sin^4\varphi$ を余弦の1次式にする．
+\begin{align*}
+  \sin^2\varphi &= \frac{1-\cos2\varphi}2 && \cmt{倍角の公式}\\
+  \sin^4\varphi &= \frac{1-2\cos2\varphi+\cos^22\varphi}4 && \cmt{上の式を2乗}\\
+  &= \frac38-\frac12\cos2\varphi+\frac18\cos4\varphi && \cmt{$\cos^22\varphi=(1+\cos4\varphi)/2$}
+\end{align*}
+$\cos2\varphi$ と $\cos4\varphi$ の $0$ から $\pi/2$ までの積分は，原始関数 $\frac12\sin2\varphi$，$\frac14\sin4\varphi$ が両端で0なので0である．したがって
+\begin{align*}
+  \int_0^{\pi/2}\sin^2\varphi\,d\varphi &= \frac12\cdot\frac\pi2 = \frac\pi4 && \cmt{定数の項だけが残る}\\
+  \int_0^{\pi/2}\sin^4\varphi\,d\varphi &= \frac38\cdot\frac\pi2 = \frac{3\pi}{16} && \cmt{同じく定数の項 $3/8$ だけ}
+\end{align*}
+\textbf{積分の展開．}$T$ の式の積分を $I$ とよぶ．
+\begin{align*}
+  I &= \int_0^{\pi/2}\frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}}
+\end{align*}
+二項展開で $x=k^2\sin^2\varphi$ とし，項ごとに積分する．
+\begin{align*}
+  I &= \int_0^{\pi/2}\left(1+\frac12k^2\sin^2\varphi+\frac38k^4\sin^4\varphi\right)d\varphi+O(k^6) && \cmt{$x=k^2\sin^2\varphi$}\\
+  &= \frac\pi2+\frac12k^2\cdot\frac\pi4+\frac38k^4\cdot\frac{3\pi}{16}+O(k^6) && \cmt{準備の積分の値}\\
+  &= \frac\pi2\left(1+\frac{k^2}4+\frac{9k^4}{64}\right)+O(k^6) && \cmt{$\frac38\cdot\frac{3\pi}{16}=\frac{9\pi}{128}=\frac\pi2\cdot\frac9{64}$}
+\end{align*}
+\textbf{$k$ を $\theta_0$ で表す．}正弦の展開
+\begin{align*}
+  \sin x &= x-\frac{x^3}6+O(x^5)
+\end{align*}
+で $x=\theta_0/2$ とする．
+\begin{align*}
+  k &= \frac{\theta_0}2-\frac{\theta_0^3}{48}+O(\theta_0^5) && \cmt{$x^3/6=\theta_0^3/48$}\\
+  k^2 &= \frac{\theta_0^2}4-2\cdot\frac{\theta_0}2\cdot\frac{\theta_0^3}{48}+O(\theta_0^6) && \cmt{2乗して $\theta_0^4$ まで残す}\\
+  &= \frac{\theta_0^2}4-\frac{\theta_0^4}{48}+O(\theta_0^6) && \cmt{整理した}\\
+  k^4 &= \frac{\theta_0^4}{16}+O(\theta_0^6) && \cmt{$k^2$ の最初の項の2乗}
+\end{align*}
+これらを括弧の中に入れる．
+\begin{align*}
+  \frac{k^2}4 &= \frac{\theta_0^2}{16}-\frac{\theta_0^4}{192} && \cmt{$k^2$ を4で割った}\\
+  \frac{9k^4}{64} &= \frac{9\theta_0^4}{1024} && \cmt{$\frac9{64}\cdot\frac1{16}=\frac9{1024}$}\\
+  -\frac1{192}+\frac9{1024} &= \frac{-16+27}{3072} = \frac{11}{3072} && \cmt{$\theta_0^4$ の係数．分母を $3072$ にそろえた}
+\end{align*}
+よって
+\begin{align*}
+  T &= 4\sqrt{\frac lg}\cdot\frac\pi2\left(1+\frac{\theta_0^2}{16}+\frac{11\,\theta_0^4}{3072}\right)+O(\theta_0^6) && \cmt{$T=4\sqrt{l/g}\,I$ に $I$ の展開を入れた}\\
+  &= 2\pi\sqrt{\frac lg}\left(1+\frac{\theta_0^2}{16}+\frac{11\,\theta_0^4}{3072}+\cdots\right) && \cmt{$4\cdot\pi/2=2\pi$}
+\end{align*}
+である．振幅 $30^\circ$（$\theta_0=0.5236$，$\theta_0^4=0.07516$）では，4次の項は
+\begin{align*}
+  \frac{11\,\theta_0^4}{3072} &= \frac{11\times0.07516}{3072} = 0.00027
+\end{align*}
+で，2次の項 $0.0171$ の約60分の1である．

@@ -1,0 +1,159 @@
+% ============================================================
+%  preamble.tex  --  gap-filling notes: shared preamble (engine: LuaLaTeX)
+%  language.tex (read first) chooses the document class, the fonts and the words
+%  used in headings ("Summary of this section", "Problem", ...).
+% ============================================================
+\input{language}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{varwidth}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,angles,quotes,decorations.pathmorphing}
+\usepackage{cancel}
+\usepackage{caption}
+\captionsetup[figure]{name=\GFfigurename,labelsep=quad,font=small,skip=6pt}
+\usepackage{geometry}
+\geometry{a4paper,left=20mm,right=20mm,top=24mm,bottom=24mm}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+
+\allowdisplaybreaks[4]
+\setlength{\jot}{5pt}
+\counterwithout{figure}{chapter}   % Figure 1, 2, ... through the whole note
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+% ------------------------------------------------------------
+%  Chapters and sections keep the book's own numbers.
+%    \notechapter{I}{Title}               chapter heading "Chapter I" (the number is any text)
+%    \notesection{12}{Title}{p.45--50}     every section starts on a new page, except right after
+%                                          a chapter heading; under the heading: [Book p.45--50]
+%  main.tex lists the whole book in advance:
+%    \NoteChap{I}{Title}{s012}    chapter heading if sections/s012.tex (its first section) exists,
+%                                 otherwise only a line in the table of contents
+%    \NoteSec{s012}{12}{Title}    reads sections/s012.tex if it exists, otherwise only a TOC line
+% ------------------------------------------------------------
+\newif\ifGFafterchapter
+\def\GFcur{0}
+\newcommand{\notechapter}[2]{%
+  \renewcommand{\thechapter}{#1}%
+  \chapter{#2}\global\GFafterchaptertrue}
+\newcommand{\notesection}[3]{%
+  \ifGFafterchapter\global\GFafterchapterfalse\else\clearpage\fi
+  \xdef\GFcur{#1}%
+  \renewcommand{\thesection}{\GFsectionlabel{#1}}%
+  \renewcommand{\thesubsection}{#1.\arabic{subsection}}%
+  \section{#2}%
+  \noindent{\small\GFbookpages{#3}}\label{sec:#1}\par\medskip}
+\makeatletter
+\newcommand{\NoteSec}[3]{\IfFileExists{sections/#1.tex}{\input{sections/#1}}{%
+  \addtocontents{toc}{\protect\contentsline{section}{\protect\numberline{\GFsectionlabel{#2}}#3}{}{}}}}
+\newcommand{\NoteChap}[3]{\IfFileExists{sections/#3.tex}{\notechapter{#1}{#2}}{%
+  \addtocontents{toc}{\protect\contentsline{chapter}{\protect\numberline{\GFchapterlabel{#1}}#2}{}{}}}}
+\makeatother
+
+% ------------------------------------------------------------
+%  Equation numbers
+%    \eqtag{2.6}      the book's number on an equation of the body (with label eq:2.6)
+%    \eqtags{2.6}     the same number on its copy in the summary box (no label)
+%    \eqr{2.6}        reference "(2.6)" in the text; click to jump to the equation
+%    \eqanchor{2.6}   jump target for an equation shown without a number
+%    \mytag{1}        the note's own auxiliary number [1] (restart in each section; never reuse in a section)
+%    \myref{1}        reference [1] in the same section;  \myrefsec{12}{1}  [1] of section 12
+% ------------------------------------------------------------
+\newcommand{\eqtag}[1]{\tag{#1}\label{eq:#1}}
+\newcommand{\eqtags}[1]{\tag{#1}}
+\newcommand{\eqr}[1]{\hyperref[eq:#1]{(#1)}}
+\newcommand{\eqanchor}[1]{\phantomsection\label{eq:#1}}
+\newcommand{\mytag}[1]{\tag*{[#1]}%
+  \edef\GFmylabel{my:\GFcur:#1}\expandafter\label\expandafter{\GFmylabel}}
+\newcommand{\myref}[1]{\hyperref[my:\GFcur:#1]{[#1]}}
+\newcommand{\myrefsec}[2]{\hyperref[my:#1:#2]{[#2]}}
+
+% ------------------------------------------------------------
+%  Comments on derivation steps (in align*: lhs &= rhs && \cmt{what was done})
+%    \cmt{...}               at the right, after a black triangle, wrapped at 0.40\linewidth
+%    \cmt[0.25\linewidth]{...}  narrower (when a row is too long)
+%    \cmtline{...}           an explanation line between two rows
+% ------------------------------------------------------------
+\newcommand{\cmt}[2][0.40\linewidth]{%
+  \text{\small\begin{varwidth}[t]{#1}\raggedright$\blacktriangleleft$\,#2\end{varwidth}}}
+\newcommand{\cmtline}[1]{\shortintertext{\small$\blacktriangleright$\,#1}}
+
+% ------------------------------------------------------------
+%  Boxes: no colour (black-and-white printing); the frame shape tells them apart.
+%    summary     double frame, square corners  -- "Summary of this section"
+%    problem     single frame, rounded corners -- \begin{problem}{3}[4] = Problem 3, difficulty 4 of 5
+%    supplement  no frame: a headed paragraph   -- \begin{supplement}[Example: two particles] ... \end{supplement}
+%    \solution   heading for the solution after a problem
+%    notefig     keeps a figure and its caption together on one page
+% ------------------------------------------------------------
+\tcbset{
+  gfbase/.style={enhanced,breakable,colback=white,colframe=black,
+    colbacktitle=white,coltitle=black,
+    left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,fonttitle=\GFheadfont},
+  gfrule/.style={frame hidden,
+    title code={\draw[black,line width=0.4pt]
+      ([xshift=1mm]title.south west)--([xshift=-1mm]title.south east);}}
+}
+\newtcolorbox{summary}{gfbase,gfrule,sharp corners,
+  borderline={0.5pt}{0pt}{black},borderline={0.5pt}{1.4pt}{black},
+  title={\GFsummaryname},
+  % the page where the box starts (tools/build.py --release checks it is the section's first page)
+  before upper={\edef\GFsumlabel{sumB:\GFcur}\expandafter\label\expandafter{\GFsumlabel}}}
+\newcommand{\GFstars}[1]{\ifcase#1\or
+  \GFstarfull\GFstarempty\GFstarempty\GFstarempty\GFstarempty\or
+  \GFstarfull\GFstarfull\GFstarempty\GFstarempty\GFstarempty\or
+  \GFstarfull\GFstarfull\GFstarfull\GFstarempty\GFstarempty\or
+  \GFstarfull\GFstarfull\GFstarfull\GFstarfull\GFstarempty\or
+  \GFstarfull\GFstarfull\GFstarfull\GFstarfull\GFstarfull\fi}
+\newcommand{\GFdifficulty}[1]{\if\relax\detokenize{#1}\relax\else
+  \hfill{\small\mdseries\GFdifficultyname\hspace{0.6em}\GFstars{#1}}\fi}
+\NewTColorBox{problem}{m O{}}{gfbase,arc=3mm,boxrule=0.8pt,titlerule=0.4pt,
+  title={\GFproblemname\ #1\GFdifficulty{#2}}}
+\newenvironment{supplement}[1][\GFsupplementname]{%
+  \par\medskip\noindent\textbf{#1\GFheadpunct}\hspace{0.5em}\ignorespaces}{\par\medskip}
+\newcommand{\solution}{\par\medskip\noindent{\GFheadfont\GFsolutionname}\par\smallskip}
+\newenvironment{notefig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\medskip}
+
+% ------------------------------------------------------------
+%  Mathematics
+% ------------------------------------------------------------
+\newcommand{\vect}[1]{\mathbf{#1}}   % vectors: bold upright (change if the book uses arrows)
+\newcommand{\vr}{\mathbf{r}}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\vp}{\mathbf{p}}
+\newcommand{\vk}{\mathbf{k}}
+\newcommand{\vn}{\mathbf{n}}
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vF}{\mathbf{F}}
+\newcommand{\vA}{\mathbf{A}}
+\newcommand{\vE}{\mathbf{E}}
+\newcommand{\vB}{\mathbf{B}}
+\newcommand{\vH}{\mathbf{H}}
+\newcommand{\vomega}{\bm{\omega}}
+\newcommand{\od}[2]{\frac{d#1}{d#2}}                    % d#1/d#2
+\newcommand{\odd}[2]{\frac{d^2#1}{d#2^2}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}     % partial derivative
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdm}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\dd}{\,d}                                   % thin space before d in integrals
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\half}{\frac{1}{2}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\matel}[3]{\langle #1|#2|#3\rangle}         % matrix element <n|f|m>
+\newcommand{\comm}[2]{[#1,\,#2]}                        % commutator
+\newcommand{\acomm}[2]{\{#1,\,#2\}}                     % anticommutator
+
+% ---- symbols for this book (add as you go) ----

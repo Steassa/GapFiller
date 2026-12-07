@@ -1,0 +1,21 @@
+{
+  "name": "gapfiller",
+  "version": "0.1.0",
+  "description": "Write gap-filling study notes (行間補完ノート) for physics and mathematics textbooks: every skipped derivation written out step by step, section summaries in your own words, and a self-contained, difficulty-rated problem book with full solutions, as LaTeX/PDF with built-in quality checks.",
+  "author": {
+    "name": "GapFiller contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "textbook",
+    "physics",
+    "mathematics",
+    "derivations",
+    "study-notes",
+    "latex",
+    "worked-solutions",
+    "行間補完"
+  ],
+  "homepage": "https://github.com/Steassa/GapFiller",
+  "repository": "https://github.com/Steassa/GapFiller"
+}

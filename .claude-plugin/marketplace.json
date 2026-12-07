@@ -1,0 +1,15 @@
+{
+  "name": "gapfiller",
+  "description": "Gap-filling study notes for textbooks (行間補完ノート)",
+  "owner": {
+    "name": "GapFiller contributors"
+  },
+  "plugins": [
+    {
+      "name": "gapfiller",
+      "source": "./",
+      "description": "Write gap-filling study notes for physics and mathematics textbooks: every skipped derivation written out step by step, section summaries, and a self-contained problem book with full solutions (LaTeX/PDF, with quality checks).",
+      "version": "0.1.0"
+    }
+  ]
+}

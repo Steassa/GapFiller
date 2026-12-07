@@ -1,0 +1,251 @@
+% ============================================================
+%  sections/example.tex  --  a model section (not read by main.tex)
+%    It shows every part of a section (heading, summary box, derivations, supplements with a worked
+%    example, footnote, problem and solution), using "§E The period of a pendulum" of an imaginary book.
+%    See it as a PDF with: python tools/build.py example
+%    The numbers (E.1)-(E.4) belong to this example only.
+% ============================================================
+\notesection{E}{The period of a simple pendulum (model section)}{p.1--3}
+
+\begin{summary}
+\textbf{Where we are.} This section is a model of how a section of the note is written. It expresses the period of a
+simple pendulum as an integral, without assuming that the amplitude is small, and then extracts the first correction in the
+amplitude. The aim is to show that the familiar period $2\pi\sqrt{l/g}$, independent of the amplitude, is a consequence of an
+approximation: the true period grows slightly with the amplitude.
+
+\textbf{The logic.}
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Equation of motion}: describing a mass on a string of length $l$ by its angle $\theta$ from the vertical,
+        the Lagrangian gives
+        \begin{gather*}
+          \ddot\theta+\frac gl\sin\theta=0. \eqtags{E.1}
+        \end{gather*}
+        Since $\sin\theta$ is not replaced by $\theta$, this equation holds for large amplitudes as well.
+  \item \textbf{Conservation of energy}: multiplying \eqr{E.1} by $\dot\theta$ turns it into a total derivative; with the
+        amplitude $\theta_0$ (the angle where the velocity vanishes) we obtain
+        \begin{gather*}
+          \dot\theta^2=\frac{2g}{l}\,(\cos\theta-\cos\theta_0). \eqtags{E.2}
+        \end{gather*}
+        The speed depends on the angle alone, so time can be found by integrating over the angle.
+  \item \textbf{The period as an integral}: by symmetry the motion from $\theta=0$ to $\theta_0$ takes a quarter of the period.
+        Expressing $dt$ through $d\theta$ with \eqr{E.2} and integrating gives
+        \begin{gather*}
+          T=4\sqrt{\frac lg}\int_0^{\theta_0}\frac{d\theta}{\sqrt{2(\cos\theta-\cos\theta_0)}}. \eqtags{E.3}
+        \end{gather*}
+        A substitution that writes $\sin(\theta/2)$ as $\sin(\theta_0/2)$ times the sine of a new angle $\varphi$ removes the zero of the denominator at the end point
+        and turns the integral into a complete elliptic integral.
+  \item \textbf{Correction for small amplitude}: expanding the integrand in powers of $\sin^2(\theta_0/2)$ and keeping the
+        first correction,
+        \begin{gather*}
+          T\approx2\pi\sqrt{\frac lg}\left(1+\frac{\theta_0^2}{16}\right). \eqtags{E.4}
+        \end{gather*}
+        The correction is proportional to the square of the amplitude: the period grows with the amplitude.
+\end{enumerate}
+
+\textbf{Problems.} One problem extends the expansion of the period to the fourth power of the amplitude.
+
+\textbf{What comes next.} The dependence of the period on the amplitude is the starting point for the theory of anharmonic
+oscillations.
+\end{summary}
+
+\subsection{Equation of motion}
+Let the mass be $m$, put the origin at the point of suspension, and measure the angle $\theta$ from the downward vertical.
+The speed of the mass is $l\dot\theta$ and its height relative to the point of suspension is $-l\cos\theta$, so the Lagrangian is
+\begin{align*}
+  L &= \frac12ml^2\dot\theta^2+mgl\cos\theta && \cmt{kinetic energy $\frac12m(l\dot\theta)^2$ minus potential energy $-mgl\cos\theta$}
+\end{align*}
+The terms of Lagrange's equation are
+\begin{align*}
+  \pd{L}{\dot\theta} &= ml^2\dot\theta && \cmt{differentiate $L$ with respect to $\dot\theta$}\\
+  \od{}{t}\pd{L}{\dot\theta} &= ml^2\ddot\theta && \cmt{$l$ is constant}\\
+  \pd{L}{\theta} &= -mgl\sin\theta && \cmt{derivative of $\cos\theta$}
+\end{align*}
+and putting them into the equation gives
+\begin{align*}
+  ml^2\ddot\theta-(-mgl\sin\theta) &= 0 && \cmt{insert into $\od{}{t}\pd{L}{\dot\theta}-\pd{L}{\theta}=0$}\\
+  \ddot\theta+\frac gl\sin\theta &= 0 \eqtag{E.1} && \cmt{divide both sides by $ml^2$}
+\end{align*}
+
+\subsection{Conservation of energy}
+Multiplying both sides of \eqr{E.1} by $\dot\theta$ makes each term a total time derivative.
+\begin{align*}
+  \dot\theta\ddot\theta+\frac gl\,\dot\theta\sin\theta &= 0 && \cmt{\eqr{E.1} times $\dot\theta$}\\
+  \od{}{t}\left(\frac12\dot\theta^2\right)+\od{}{t}\left(-\frac gl\cos\theta\right) &= 0 && \cmt{$\od{}{t}\dot\theta^2=2\dot\theta\ddot\theta$, $\od{}{t}\cos\theta=-\dot\theta\sin\theta$}\\
+  \frac12\dot\theta^2-\frac gl\cos\theta &= \const && \cmt{integrate over time}
+\end{align*}
+The constant follows from $\dot\theta=0$ at the turning point $\theta=\theta_0$.
+\begin{align*}
+  \frac12\dot\theta^2-\frac gl\cos\theta &= -\frac gl\cos\theta_0 && \cmt{put $\theta=\theta_0$, $\dot\theta=0$}\\
+  \dot\theta^2 &= \frac{2g}{l}\,(\cos\theta-\cos\theta_0) \eqtag{E.2} && \cmt{move $\frac gl\cos\theta$ to the right and double}
+\end{align*}
+The right-hand side is positive or zero for $|\theta|\le\theta_0$\footnote{A model of a footnote pointing out a misprint:
+``The book has $\cos\theta_0-\cos\theta$ under the square root, but for $|\theta|<\theta_0$ it is $\cos\theta-\cos\theta_0$ that
+is positive, as \eqr{E.2} shows.'' State the correct form and the reason.}, and the pendulum swings within this range.
+
+\subsection{The period as an integral}
+While $\theta$ increases from $0$ to $\theta_0$ we have $\dot\theta>0$, so we take the positive root of \eqr{E.2} and express
+$dt$ through $d\theta$.
+\begin{align*}
+  \od{\theta}{t} &= \sqrt{\frac{2g}{l}\,(\cos\theta-\cos\theta_0)} && \cmt{positive root of \eqr{E.2}}\\
+  dt &= \frac{d\theta}{\sqrt{\frac{2g}{l}\,(\cos\theta-\cos\theta_0)}} && \cmt{take the reciprocal and multiply by $d\theta$}\\
+  &= \sqrt{\frac lg}\,\frac{d\theta}{\sqrt{2(\cos\theta-\cos\theta_0)}} && \cmt{take $\sqrt{g/l}$ out of the root}
+\end{align*}
+Equation \eqr{E.1} is unchanged by $\theta\to-\theta$ and by $t\to-t$, so the four stretches $0\to\theta_0$,
+$\theta_0\to0$, $0\to-\theta_0$, $-\theta_0\to0$ take equal times. The period is four times the time from $0$ to $\theta_0$:
+\begin{align*}
+  T &= 4\sqrt{\frac lg}\int_0^{\theta_0}\frac{d\theta}{\sqrt{2(\cos\theta-\cos\theta_0)}} \eqtag{E.3} && \cmt{integrate $dt$ from $\theta=0$ to $\theta_0$, times 4}
+\end{align*}
+
+\subsection{Change of variable and the elliptic integral}
+The denominator vanishes at the upper limit $\theta=\theta_0$. To remove this, we first write the root with half-angle sines.
+Using $\cos\theta=1-2\sin^2(\theta/2)$ and putting
+\begin{align*}
+  k &= \sin\frac{\theta_0}{2}, \mytag{1}
+\end{align*}
+we get
+\begin{align*}
+  \cos\theta-\cos\theta_0 &= \left(1-2\sin^2\frac\theta2\right)-\left(1-2\sin^2\frac{\theta_0}2\right) && \cmt{half-angle formula in both terms}\\
+  &= 2\left(k^2-\sin^2\frac\theta2\right) && \cmt{the 1's cancel; used \myref{1}}\\
+  2(\cos\theta-\cos\theta_0) &= 4\left(k^2-\sin^2\frac\theta2\right) && \cmt{double both sides}
+\end{align*}
+Now introduce the new variable $\varphi$ by
+\begin{align*}
+  \sin\frac\theta2 &= k\sin\varphi. \mytag{2}
+\end{align*}
+At $\theta=0$ we have $\varphi=0$; at $\theta=\theta_0$, $\sin\varphi=1$, i.e.\ $\varphi=\pi/2$. Differentiating \myref{2}
+expresses $d\theta$ through $d\varphi$:
+\begin{align*}
+  \frac12\cos\frac\theta2\,d\theta &= k\cos\varphi\,d\varphi && \cmt{differentials of both sides of \myref{2}}\\
+  \cos\frac\theta2 &= \sqrt{1-k^2\sin^2\varphi} && \cmt{positive root since $0\le\theta/2<\pi/2$; square of \myref{2} subtracted from 1}\\
+  d\theta &= \frac{2k\cos\varphi\,d\varphi}{\sqrt{1-k^2\sin^2\varphi}} && \cmt{from the two lines above}
+\end{align*}
+The denominator becomes
+\begin{align*}
+  \sqrt{2(\cos\theta-\cos\theta_0)} &= \sqrt{4(k^2-k^2\sin^2\varphi)} && \cmt{inserted \myref{2}}\\
+  &= 2k\cos\varphi && \cmt{$1-\sin^2\varphi=\cos^2\varphi$; $\cos\varphi\ge0$ for $0\le\varphi\le\pi/2$}
+\end{align*}
+and the factor $2k\cos\varphi$ cancels in the integrand:
+\begin{align*}
+  \frac{d\theta}{\sqrt{2(\cos\theta-\cos\theta_0)}} &= \frac{2k\cos\varphi\,d\varphi}{\sqrt{1-k^2\sin^2\varphi}}\cdot\frac1{2k\cos\varphi} && \cmt{the two results above}\\
+  &= \frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}} && \cmt{cancelled; the zero at the end point is gone}
+\end{align*}
+Inserted into \eqr{E.3}, this expresses the period by the complete elliptic integral of the first kind $K(k)$:
+\begin{align*}
+  T &= 4\sqrt{\frac lg}\int_0^{\pi/2}\frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}} = 4\sqrt{\frac lg}\,K(k). \mytag{3}
+\end{align*}
+
+\subsection{Expansion for small amplitude}
+For a small amplitude $k\approx\theta_0/2$ is small, and we expand the integrand in $x=k^2\sin^2\varphi$.
+\begin{align*}
+  (1-x)^{-1/2} &= 1+\frac12x+O(x^2) && \cmt{first two terms of the binomial series}\\
+  \frac1{\sqrt{1-k^2\sin^2\varphi}} &= 1+\frac12k^2\sin^2\varphi+O(k^4) && \cmt{put $x=k^2\sin^2\varphi$}
+\end{align*}
+The integral of $\sin^2\varphi$ follows from the double-angle formula:
+\begin{align*}
+  \int_0^{\pi/2}\sin^2\varphi\,d\varphi &= \int_0^{\pi/2}\frac{1-\cos2\varphi}{2}\,d\varphi && \cmt{$\sin^2\varphi=(1-\cos2\varphi)/2$}\\
+  &= \left[\frac\varphi2-\frac{\sin2\varphi}{4}\right]_0^{\pi/2} && \cmt{antiderivative}\\
+  &= \frac\pi4 && \cmt{$\sin\pi=\sin0=0$}
+\end{align*}
+With it, $K(k)$ to first order in $k^2$ is
+\begin{align*}
+  K(k) &= \int_0^{\pi/2}\left(1+\frac12k^2\sin^2\varphi\right)d\varphi+O(k^4) && \cmt{integrate the expansion term by term}\\
+  &= \frac\pi2+\frac12k^2\cdot\frac\pi4+O(k^4) && \cmt{the integral above}\\
+  &= \frac\pi2\left(1+\frac{k^2}4\right)+O(k^4) && \cmt{factor out $\pi/2$}
+\end{align*}
+Finally we express $k^2$ through $\theta_0$. Since $\sin x=x+O(x^3)$,
+\begin{align*}
+  k^2 &= \sin^2\frac{\theta_0}2 = \frac{\theta_0^2}4+O(\theta_0^4), && \cmt{square of \myref{1}, expanded}
+\end{align*}
+and inserting into \myref{3},
+\begin{align*}
+  T &= 4\sqrt{\frac lg}\cdot\frac\pi2\left(1+\frac14\cdot\frac{\theta_0^2}4\right) && \cmt{expansions of $K(k)$ and $k^2$ in \myref{3}}\\
+  &= 2\pi\sqrt{\frac lg}\left(1+\frac{\theta_0^2}{16}\right) \eqtag{E.4} && \cmt{$4\cdot\pi/2=2\pi$}
+\end{align*}
+(terms of order $\theta_0^4$ and higher omitted).
+
+\begin{supplement}[Example: amplitudes of $10^\circ$ and $30^\circ$]
+Take $l=1\ \mathrm{m}$ and $g=9.80\ \mathrm{m/s^2}$. Without the correction the period is
+\begin{align*}
+  2\pi\sqrt{\frac lg} &= 2\pi\sqrt{\frac{1}{9.80}}\ \mathrm{s} && \cmt{numbers inserted}\\
+  &= 2\pi\times0.3194\ \mathrm{s} = 2.007\ \mathrm{s} && \cmt{$\sqrt{1/9.80}=0.3194$}
+\end{align*}
+For an amplitude of $10^\circ$,
+\begin{align*}
+  \theta_0 &= 10\times\frac{\pi}{180} = 0.1745 && \cmt{degrees to radians}\\
+  \frac{\theta_0^2}{16} &= \frac{0.03046}{16} = 0.0019 && \cmt{correction term of \eqr{E.4}}
+\end{align*}
+so the period is longer by about $0.19\%$, i.e.\ $2.011\ \mathrm{s}$. For $30^\circ$,
+\begin{align*}
+  \theta_0 &= 30\times\frac{\pi}{180} = 0.5236 && \cmt{degrees to radians}\\
+  \frac{\theta_0^2}{16} &= \frac{0.2742}{16} = 0.0171 && \cmt{correction term of \eqr{E.4}}
+\end{align*}
+and the period is longer by about $1.7\%$. This is why pendulum clocks keep their amplitude small.
+\end{supplement}
+
+\begin{problem}{1}[3]
+A simple pendulum (a point mass on a string of length $l$, uniform gravity with acceleration $g$) is released from rest at an
+angle $\theta_0$ from the vertical ($0<\theta_0<\pi$). With $k=\sin(\theta_0/2)$ its period is
+\begin{align*}
+  T &= 4\sqrt{\frac lg}\int_0^{\pi/2}\frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}}.
+\end{align*}
+Assuming $\theta_0$ small, expand $T$ up to the term in $\theta_0^4$ and show that
+\begin{align*}
+  T &= 2\pi\sqrt{\frac lg}\left(1+\frac{\theta_0^2}{16}+\frac{11\,\theta_0^4}{3072}+\cdots\right).
+\end{align*}
+\end{problem}
+
+\solution
+\textbf{Preparation: binomial series.} Expand $(1-x)^{-1/2}$ to second order in $x$.
+\begin{align*}
+  (1-x)^{-1/2} &= 1+\left(-\frac12\right)(-x)+\frac{(-\frac12)(-\frac32)}{2}(-x)^2+O(x^3) && \cmt{$(1+u)^a=1+au+\frac{a(a-1)}2u^2+\cdots$ with $a=-\frac12$, $u=-x$}\\
+  &= 1+\frac12x+\frac38x^2+O(x^3) && \cmt{coefficients evaluated}
+\end{align*}
+\textbf{Preparation: integrals.} The double-angle formula makes $\sin^2\varphi$ and $\sin^4\varphi$ linear in cosines.
+\begin{align*}
+  \sin^2\varphi &= \frac{1-\cos2\varphi}2 && \cmt{double-angle formula}\\
+  \sin^4\varphi &= \frac{1-2\cos2\varphi+\cos^22\varphi}4 && \cmt{square of the line above}\\
+  &= \frac38-\frac12\cos2\varphi+\frac18\cos4\varphi && \cmt{$\cos^22\varphi=(1+\cos4\varphi)/2$}
+\end{align*}
+The integrals of $\cos2\varphi$ and $\cos4\varphi$ from $0$ to $\pi/2$ vanish, because their antiderivatives
+$\frac12\sin2\varphi$ and $\frac14\sin4\varphi$ are zero at both ends. Hence
+\begin{align*}
+  \int_0^{\pi/2}\sin^2\varphi\,d\varphi &= \frac12\cdot\frac\pi2 = \frac\pi4 && \cmt{only the constant term survives}\\
+  \int_0^{\pi/2}\sin^4\varphi\,d\varphi &= \frac38\cdot\frac\pi2 = \frac{3\pi}{16} && \cmt{again only the constant $3/8$}
+\end{align*}
+\textbf{Expansion of the integral.} Call the integral in the formula for $T$
+\begin{align*}
+  I &= \int_0^{\pi/2}\frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}}.
+\end{align*}
+Put $x=k^2\sin^2\varphi$ in the binomial series and integrate term by term.
+\begin{align*}
+  I &= \int_0^{\pi/2}\left(1+\frac12k^2\sin^2\varphi+\frac38k^4\sin^4\varphi\right)d\varphi+O(k^6) && \cmt{$x=k^2\sin^2\varphi$}\\
+  &= \frac\pi2+\frac12k^2\cdot\frac\pi4+\frac38k^4\cdot\frac{3\pi}{16}+O(k^6) && \cmt{the integrals of the preparation}\\
+  &= \frac\pi2\left(1+\frac{k^2}4+\frac{9k^4}{64}\right)+O(k^6) && \cmt{$\frac38\cdot\frac{3\pi}{16}=\frac{9\pi}{128}=\frac\pi2\cdot\frac9{64}$}
+\end{align*}
+\textbf{$k$ in terms of $\theta_0$.} Use the expansion
+\begin{align*}
+  \sin x &= x-\frac{x^3}6+O(x^5)
+\end{align*}
+with $x=\theta_0/2$.
+\begin{align*}
+  k &= \frac{\theta_0}2-\frac{\theta_0^3}{48}+O(\theta_0^5) && \cmt{$x^3/6=\theta_0^3/48$}\\
+  k^2 &= \frac{\theta_0^2}4-2\cdot\frac{\theta_0}2\cdot\frac{\theta_0^3}{48}+O(\theta_0^6) && \cmt{square, keeping terms up to $\theta_0^4$}\\
+  &= \frac{\theta_0^2}4-\frac{\theta_0^4}{48}+O(\theta_0^6) && \cmt{simplified}\\
+  k^4 &= \frac{\theta_0^4}{16}+O(\theta_0^6) && \cmt{square of the leading term of $k^2$}
+\end{align*}
+Insert these into the bracket:
+\begin{align*}
+  \frac{k^2}4 &= \frac{\theta_0^2}{16}-\frac{\theta_0^4}{192} && \cmt{$k^2$ divided by 4}\\
+  \frac{9k^4}{64} &= \frac{9\theta_0^4}{1024} && \cmt{$\frac9{64}\cdot\frac1{16}=\frac9{1024}$}\\
+  -\frac1{192}+\frac9{1024} &= \frac{-16+27}{3072} = \frac{11}{3072} && \cmt{coefficient of $\theta_0^4$, common denominator $3072$}
+\end{align*}
+Therefore
+\begin{align*}
+  T &= 4\sqrt{\frac lg}\cdot\frac\pi2\left(1+\frac{\theta_0^2}{16}+\frac{11\,\theta_0^4}{3072}\right)+O(\theta_0^6) && \cmt{the expansion of $I$ in $T=4\sqrt{l/g}\,I$}\\
+  &= 2\pi\sqrt{\frac lg}\left(1+\frac{\theta_0^2}{16}+\frac{11\,\theta_0^4}{3072}+\cdots\right). && \cmt{$4\cdot\pi/2=2\pi$}
+\end{align*}
+For an amplitude of $30^\circ$ ($\theta_0=0.5236$, $\theta_0^4=0.07516$) the fourth-order term is
+\begin{align*}
+  \frac{11\,\theta_0^4}{3072} &= \frac{11\times0.07516}{3072} = 0.00027,
+\end{align*}
+about a sixtieth of the second-order term $0.0171$.

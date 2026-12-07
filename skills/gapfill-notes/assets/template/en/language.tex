@@ -1,0 +1,29 @@
+% ============================================================
+%  language.tex  --  notes in English (LuaLaTeX, Latin Modern).
+%  Read at the very start of preamble.tex: document class, fonts, and the words used in headings.
+%  For another language that uses Latin letters, translate the words below and add
+%  \usepackage{polyglossia}\setdefaultlanguage{...} (or babel). For Chinese or Korean, use a CJK
+%  setup (e.g. luatexja with suitable fonts, or the ctex/kotex classes) instead of fontspec alone.
+% ============================================================
+\documentclass[a4paper,11pt,openany]{book}
+\usepackage{fontspec}
+\usepackage{pifont}   % stars for the difficulty
+
+\newcommand{\GFsummaryname}{Summary of this section}
+\newcommand{\GFproblemname}{Problem}
+\newcommand{\GFsolutionname}{Solution}
+\newcommand{\GFsupplementname}{Supplement}
+\newcommand{\GFdifficultyname}{Difficulty}
+\newcommand{\GFfigurename}{Figure}
+\newcommand{\GFbookpages}[1]{[Book #1]}           % under each section heading (book pages, not PDF pages)
+\newcommand{\GFchapterlabel}[1]{#1}               % chapter number in the table of contents
+\newcommand{\GFsectionlabel}[1]{\S#1}             % how section numbers look (use {#1} for "1.2"-style books)
+\newcommand{\GFheadfont}{\bfseries}
+\newcommand{\GFheadpunct}{.}
+\newcommand{\GFstarfull}{\ding{72}}
+\newcommand{\GFstarempty}{\ding{73}}
+
+% a wider number column for sections in the table of contents (room for "§12.3")
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3.2em}}
+\makeatother

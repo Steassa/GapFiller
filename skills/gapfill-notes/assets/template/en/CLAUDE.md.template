@@ -1,0 +1,20 @@
+# {{NOTE_TITLE}}
+
+This folder holds gap-filling notes (LaTeX → PDF) for reading {{BOOK_AUTHOR}}, *{{BOOK_TITLE}}*: every calculation the
+book leaves out is written out, one step per line.
+
+## First
+1. Report progress and ask questions in the user's language.
+2. Read `NOTE_POLICY.md` (the rules of this note) to the end.
+3. Read `PROGRESS.md` to the end and continue from its "Next steps".
+
+## The rules that matter most (details in NOTE_POLICY.md)
+- **Never skip a calculation.** Where the book says "obviously", "it is easy to see", "a simple calculation gives",
+  write out the steps from substitution to result, one per line. Solutions too.
+- Check results as you like, but never mention the checking in the note. Point out misprints in a footnote, with the
+  correct form derived.
+- Do not translate the book. Summaries and explanations in your own words; problems as short instructions, complete
+  in themselves, with a difficulty of 1–5 stars.
+- Write paragraphs, not bullet lists; spell out what "the latter" etc. refer to; display long formulas.
+- After each section: `python tools/build.py sNNN` and `python tools/check.py sNNN` with 0 errors, update
+  `PROGRESS.md`, commit.

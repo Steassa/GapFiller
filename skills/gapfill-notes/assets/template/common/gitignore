@@ -1,0 +1,7 @@
+# build products and page images
+build/
+.work/
+# the book itself (copyrighted: keep it out of the repository)
+book/
+*.synctex.gz
+__pycache__/

@@ -1,0 +1,28 @@
+% ============================================================
+%  main.tex  --  {{NOTE_TITLE}}
+%  Build:  python tools/build.py            (one section: python tools/build.py s001)
+%  List the WHOLE book here in advance (every chapter and section, in the book's order).
+%  A section whose file sections/sNNN.tex does not exist yet appears in the table of contents only,
+%  so creating the file is all it takes to add a section to the note.
+%    \NoteChap{<chapter number as printed>}{<chapter title>}{<file of its first section>}
+%    \NoteSec{<file>}{<section number as printed>}{<section title>}
+% ============================================================
+\input{preamble}
+\input{bookinfo}
+\input{version}
+\hypersetup{pdftitle={\NoteTitle\ Ver.\NoteVersion}}
+
+\begin{document}
+
+\frontmatter
+\input{titlepage}
+\IfFileExists{preface.tex}{\input{preface}}{}
+\tableofcontents
+
+\mainmatter
+
+% ---------------- Chapter 1 ----------------
+\NoteChap{1}{{{CHAPTER1_TITLE}}}{s001}
+\NoteSec{s001}{1}{{{SECTION1_TITLE}}}
+
+\end{document}
