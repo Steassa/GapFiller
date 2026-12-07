@@ -37,7 +37,9 @@
 
 ## 生まれた経緯
 
-このスキルの方針とツールは，多巻の理論物理学の教程について，合わせて数千ページの行間補完ノートを Claude Code と書き続ける中で，読み手として何度も「ここが読みにくい」「ここは計算を省いている」と直してきた結果をまとめたものです．その積み重ねを，どの本にでも，誰でも使えるようにしました．
+このスキルは，**ランダウ＝リフシッツ『理論物理学教程』**（英語版，全10巻）を読むための日本語の行間補完ノートを Claude Code と書き続ける中で生まれました．ランダウの教程は，「容易にわかる」「簡単な計算により」の一言で長い計算を省くことで知られています．2026年12月の時点で10巻のうち8巻のノートが完成し，残りの2巻も書き進めていて，ノートは合わせて約8400ページになります．
+
+その中で，読み手として何度も「ここが読みにくい」「ここは計算を省いている」「この記法は見慣れない」と直してきた結果を，方針のファイルと検査のツールにまとめたのがこのスキルです．その積み重ねを，どの本にでも，誰でも使えるようにしました．
 
 ## 必要なもの
 
@@ -148,8 +150,11 @@ lean on the body, and wording such as "obviously", "similarly", "verified numeri
 while any problem remains. The tools also render scanned pages, crop and clean the book's figures, and keep a progress file so
 that work can resume in a new session at any point.
 
-The rules grew out of writing several thousand pages of such notes for a multi-volume course of theoretical physics with
-Claude Code, and of correcting them again and again as a reader.
+GapFiller grew out of writing, with Claude Code, Japanese gap-filling notes for the English edition of **Landau and
+Lifshitz's *Course of Theoretical Physics*** (ten volumes), a course famous for skipping long calculations with "it is
+easy to see". As of December 2026, the notes for eight of the ten volumes are complete and the other two are in
+progress, about 8,400 pages in all. Every rule and check in this skill comes from correcting those notes again and
+again as a reader.
 
 ## Requirements
 
