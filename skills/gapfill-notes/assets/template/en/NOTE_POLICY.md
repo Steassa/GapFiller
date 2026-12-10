@@ -28,10 +28,10 @@ job is to show how.
   the book, so it does not need to contain it.
 - The section summaries are written in your own words, as the logical structure of the argument (§4).
 - Problems are restated briefly in your own words as instructions ("Find …", "Show that …") (§6).
-- Optional: an "author's preface" in `preface.tex` — the book's preface **retold** in the author's voice ("We …"),
-  reorganized by topic, much shorter than the original, with one line under the title saying it is a summary, not
-  a translation. Never put into the author's mouth anything the author did not say. Your own background remarks go
-  into a separate "Supplement" after it.
+- Optional: a preface in `preface.tex`, titled simply "Preface" (not "Author's preface") — the book's preface
+  **retold** in the author's voice ("We …"), reorganized by topic, much shorter than the original. Never put into
+  the author's mouth anything the author did not say. Put no disclaimer under the title ("a summary, not a
+  translation") and no "Supplement" after it, so that the reader can read it as the preface itself.
 - Figures are cropped from the book (§8). They are the publisher's material: keep the PDF and the repository
   **private** (personal study use). If the note is ever to be shared publicly, redraw the figures instead or get
   permission. Books in the public domain are free of these restrictions.
@@ -42,7 +42,7 @@ job is to show how.
   complete solutions", version and date (from `version.tex`).
 - "About this note" (`titlepage.tex`): purpose and structure, how the boxes differ, the equation-number conventions,
   the difficulty scale, and the notation table (the note's notation beside the book's).
-- Optional retold preface (`preface.tex`), then the table of contents.
+- Optional "Preface" (`preface.tex`), then the table of contents.
 - Body: the book's own chapters and sections, **with the book's numbers**. `main.tex` lists the whole book from the
   start; sections not written yet show up in the contents without a page number.
 
@@ -200,7 +200,7 @@ before writing the first section.
 | `main.tex` | the whole book's chapters and sections (`\NoteChap`, `\NoteSec`) |
 | `preamble.tex`, `language.tex` | layout, boxes, macros; words used in headings |
 | `bookinfo.tex`, `version.tex` | title and book data; version and date |
-| `titlepage.tex`, `preface.tex` | cover, "About this note", notation table; optional retold preface |
+| `titlepage.tex`, `preface.tex` | cover, "About this note", notation table; optional "Preface" |
 | `sections/sNNN.tex` | one file per section (`example.tex` is the model) |
 | `figs/` | figures (`crops.tsv` records how each was cropped) |
 
